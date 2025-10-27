@@ -9,7 +9,7 @@ type Tree[K cmp.Ordered, V any] interface {
 
 	Size() int
 
-	// Range
+	Range(l, r K) []V
 	Max() (K, V, bool)
 	Min() (K, V, bool)
 
