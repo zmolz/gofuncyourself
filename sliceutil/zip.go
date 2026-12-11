@@ -43,7 +43,7 @@ func ZipLongest[T, U any](xs []T, ys []U) []Pair[T, U] {
 	return pairs
 }
 
-// Zip takes two slices, xs and ys, and returns a slice of the result of appling function f to each pair,
+// ZipWith takes two slices, xs and ys, and returns a slice of the result of applying function f to each pair,
 // If the slices are of unequal lengths, the longer slice's extra items will be ignored.
 func ZipWith[T, U, V any](xs []T, ys []U, f func(T, U) V) []V {
 	l := min(len(xs), len(ys))

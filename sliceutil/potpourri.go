@@ -3,7 +3,7 @@ package sliceutil
 // FilterMap applies function f over each element of slice xs,
 // excluding elements for which f returns false, and returns the result.
 func FilterMap[T, U any](xs []T, f func(T) (U, bool)) []U {
-	ys := []U{}
+	var ys []U
 
 	for _, x := range xs {
 		if y, ok := f(x); ok {
@@ -19,7 +19,7 @@ func FilterMap[T, U any](xs []T, f func(T) (U, bool)) []U {
 func FlatMap[T, U any](xs []T, f func(T) []U) []U {
 	// return Flatten(Map(xs, f))
 
-	flatYs := []U{}
+	var flatYs []U
 
 	for _, x := range xs {
 		flatYs = append(flatYs, f(x)...)

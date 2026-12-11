@@ -16,7 +16,7 @@ func Find[T any](xs []T, f func(T) bool) (T, bool) {
 
 // FindAll returns all elements of slice xs where f(x) is true
 func FindAll[T any](xs []T, f func(T) bool) []T {
-	found := []T{}
+	var found []T
 
 	for _, x := range xs {
 		if f(x) {
@@ -41,7 +41,7 @@ func FindIndex[T any](xs []T, f func(T) bool) (int, bool) {
 
 // FindIndices returns all indices in slice xs of elemente where f(x) is true
 func FindIndices[T any](xs []T, f func(T) bool) []int {
-	indices := []int{}
+	var indices []int
 
 	for i, x := range xs {
 		if f(x) {

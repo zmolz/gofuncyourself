@@ -2,7 +2,7 @@ package sliceutil
 
 // Filter returns all elements of slice xs for which predicate function pred is true
 func Filter[T any](xs []T, pred func(T) bool) []T {
-	filtered := []T{}
+	var filtered []T
 
 	for _, x := range xs {
 		if pred(x) {
@@ -29,7 +29,7 @@ func Partition[T any](xs []T, pred func(T) bool) (trueElements []T, falseElement
 }
 
 // GroupBy returns a map such that each element of slice xs exists in the map
-// as a value in a list, keyed by the given function keyFunc. 
+// as a value in a list, keyed by the given function keyFunc.
 func GroupBy[T any, U comparable](xs []T, keyFunc func(T) U) map[U][]T {
 	groups := map[U][]T{}
 
