@@ -198,7 +198,7 @@ func TestFoldRight(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			got := sliceutil.FoldRight(test.xs, test.a, test.f, test.name == "subtract_foldright_non_commutative")
+			got := sliceutil.FoldRight(test.xs, test.a, test.f)
 			if got != test.want {
 				t.Errorf("FoldRight() = %v, want %v", got, test.want)
 			}
