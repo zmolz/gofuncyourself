@@ -1,8 +1,10 @@
 # GO FUNC YOURSELF
 
-This is just a project I'm starting to add some basic FP functions, and list utility to Go. I'll probably work towards adding more utility here as I see fit.
+Basic FP util and data structures. I'll work towards adding more utility here as I see fit.
 
 ### Notes
 
--   Order of Parameters. Breaking from many FP paradigms, This library follows a **data-first API style** (the slice comes first, the function last),
-    to feel more Go-like and pipeline-friendly. Be careful with non-commutative functions! You got a problem with it? Go func yourself.
+- **Data first.** Functions generally take the input data first and the callback last, as in `Map(xs, f)`.
+- **Fold callbacks.** `FoldLeft`, `FoldRight`, and `Reduce` call `f(element, accumulator)`. Argument order matters for operations like subtraction.
+
+You got a problem with it? Go func yourself.
